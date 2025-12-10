@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cookie Header to JavaScript Converter</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  textarea, input { width: 100%; padding: 8px; margin-top: 5px; }
+  textarea { height: 100px; }
+  button { padding: 8px 12px; margin-top: 10px; }
+  label { font-weight: bold; margin-top: 15px; display: block; }
+</style>
+</head>
+<body>
+<h1>Cookie Header to JavaScript Converter</h1>
+
+<label for="cookieHeader">Enter HTTP Cookie Header:</label>
+<textarea id="cookieHeader" placeholder="Cookie: name1=value1; name2=value2"></textarea>
+
+<label for="cookieDomain">Domain and Expiration (optional):</label>
+<input type="text" id="cookieDomain" value="domain=example.com; expires=Wed, 01 Jan 1970 00:00:00 GMT">
+
+<button id="convertBtn">Convert to JavaScript</button>
+
+<label for="jsOutput">Generated JavaScript Code:</label>
+<textarea id="jsOutput" readonly></textarea>
+
+<script>
+document.getElementById('convertBtn').addEventListener('click', () => {
+    var header = document.getElementById('cookieHeader').value.trim();
+    const extra = document.getElementById('cookieDomain').value.trim();
+    
+    if (!header) {
+        alert('Please enter a cookie header.');
+        return;
+    }
+    
+    header = header.replace("Cookie:", "").trim();
+
+    const cookies = header.split(';').map(c => c.trim()).filter(c => c.length > 0);
+    
+    let jsCode = '';
+    cookies.forEach(cookie => {
+        if (extra) {
+            jsCode += `document.cookie = "${cookie}; ${extra}";\n`;
+        } else {
+            jsCode += `document.cookie = "${cookie}";\n`;
+        }
+    });
+    
+    document.getElementById('jsOutput').value = jsCode;
+});
+</script>
+
+</body>
+</html>
+
